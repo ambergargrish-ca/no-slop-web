@@ -39,3 +39,7 @@ If something here should be credited differently, open an issue.
 - Dark mode elevation lessons (lighter means closer, calmer accents, elevation-matched borders, dimmer captions): from a short design video by Zander (no captions; transcribed offline).
 - Heavy visual library list (ThreeUI, Shader Lab, Glisse, GL Transitions, React Bits): from Charles Liu's "niche GitHub libraries to unslop your AI designs, part 2".
 - Speed seven (images, lazy loading, caching, N+1 queries, fonts, stale scripts, CDN): from a StefBuilds short.
+- Control choice (switch, checkbox, radio, select, segmented, three-state parent, 44px rows): from a short "five controls, one question" design video (creator not named on screen).
+- Code entry screen (one input as boxes, autofill, send on the last digit, states): from "Day 2 of removing AI slop: the OTP screen" (creator not named on screen).
+- Dashboards (status dot and word, last change, one solid button, monospace for copyable strings, one menu per card): from a short video on why Vercel's dashboard feels expensive (creator not named on screen).
+- Accent examples and the squint test (Spotify, Venmo, 60/30/10): from a short colour video (creator not named on screen).

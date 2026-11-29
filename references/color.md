@@ -8,7 +8,9 @@ Classy palettes are mostly neutral. The accent is rare, which is why it works.
 - **30%** ink and secondary neutrals (text, rules, surfaces).
 - **10%** accent: primary actions, links, one highlight per screen.
 
-If the accent covers large areas, it stops meaning "act here".
+If the accent covers large areas, it stops meaning "act here". Real apps prove it: Spotify's green is almost only the play button, Venmo's blue is almost only pay or send.
+
+**Squint test:** squint at the screen. If more than one thing stands out, the accent is spread too thin. Usual offenders: progress bars, every switch in its on state, and a floating helper button that is on every screen. Draw those in ink (dark, or light in dark mode) and keep the accent for the one main action.
 
 Build it in three moves and look after each one:
 

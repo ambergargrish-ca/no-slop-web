@@ -136,3 +136,9 @@ Go through every line before calling a page done (92 checks). Mark each pass, fa
 92. Prices, totals, tables and live numbers use tabular figures.
 92b. AI chat: task-first welcome without a bot header, steps shown then folded with time, every figure cited to its source, answer space reserved, plans rendered as cards.
 92a. Pricing: one highlighted tier, at most one badge, "Everything in X, plus" lists, one filled button, savings written in money.
+92c. Switches act at once with no Save button; settings that wait for Save are checkboxes; never both in one form (see `forms-and-flows.md`).
+92d. Up to five options are radios, more are a select, two to four view options are a segmented control; parent checkboxes show the dash for "some".
+92e. Every checkbox, radio and switch row is at least 44px tall and tapping its label toggles it.
+92f. Code screens: one input drawn as boxes, `one-time-code` autofill, `@domain #code` last line in the text, sent on the last digit, with checking, wrong and right states.
+92g. Squint test: only one thing stands out. Progress bars, switches and always-on buttons are in ink, not the accent.
+92h. Dashboards: status as a dot and one word, last change on every card, one solid button, monospace only on copyable strings, secondary actions in one menu (see `dashboards.md`).

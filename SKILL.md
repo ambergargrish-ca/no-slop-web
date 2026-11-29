@@ -48,7 +48,7 @@ Read as needed:
 - Compose each section with one idea and one focal point. See the section anatomy in `references/layout.md`.
 - Imagery: `references/imagery.md`. Real photos or nothing; no stock-hero cliches; no AI people.
 - Motion: `references/motion.md`. Fewer, better animations. Respect `prefers-reduced-motion`.
-- Usability: `references/ux-laws.md` for navigation, forms, CTAs and pricing.
+- Usability: `references/ux-laws.md` for navigation, forms, CTAs and pricing. Choosing switch, checkbox, radio, select or segmented control, and code screens: `references/forms-and-flows.md`. Lists and dashboards: `references/dashboards.md`.
 - Accessibility is not a final pass. Build to `references/accessibility.md` from the first line.
 
 ### 5. Slop scan (mechanical)
@@ -102,7 +102,8 @@ These apply to every build, whatever the direction:
 | `references/mobile-details.md` | 16px inputs, tap highlight, keyboards, hover media query, OTP autofill, overscroll, email fields, double-tap zoom, enterkeyhint, scroll snap |
 | `references/motion-details.md` | Sheets, tooltips, typing dots, toast stacks, drops, success bursts, showing steps, morphing icons |
 | `references/forms-and-flows.md` | The perfect text input; one-question-at-a-time mobile search with a live count; pricing tables; AI chat |
-| `references/polish-checklist.md` | The pre-ship gate, 92 checks |
+| `references/dashboards.md` | Calm lists and dashboards: status dots, last change, one solid button, monospace only for copyable strings, one menu per card |
+| `references/polish-checklist.md` | The pre-ship gate, 92 checks plus lettered additions |
 | `scripts/slop-scan.mjs` | Zero-dependency slop scanner with a score |
 | `templates/tokens.css` | Starter design tokens |
 | `templates/DESIGN.md` | Design system record for the project |

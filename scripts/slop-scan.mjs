@@ -107,6 +107,15 @@ const RULES = [
     test: (l) => /setTimeout\(.*(toast|snack)/i.test(l) && !/pause|hover|mouseenter/i.test(l),
     msg: "Toast on a timer with no pause",
     fix: "Pause the timer on hover and focus; keep errors until dismissed" },
+  // ---- control choice and code entry (references/forms-and-flows.md) ----
+  { id: "otp-digit-boxes", sev: "medium", cat: "ux", in: new Set([...MARKUP, ...SCRIPT]),
+    test: (l) => /<input\b[^>]*maxlength=["']?1\b/i.test(l) || /maxLength=\{1\}/.test(l),
+    msg: "One input per digit for a code (breaks paste, autofill and screen readers)",
+    fix: "One input with autocomplete=\"one-time-code\"; draw the boxes behind it" },
+  { id: "switch-no-role", sev: "low", cat: "a11y", in: new Set([...MARKUP, ...SCRIPT]),
+    test: (l) => /class=["'][^"']*\bswitch\b[^"']*["'][^>]*>\s*<input[^>]*type=["']checkbox["']/i.test(l) && !/role=["']switch["']/i.test(l),
+    msg: "Switch without role=\"switch\"",
+    fix: "Add role=\"switch\" so screen readers say on or off; and make sure it acts at once, with no Save button" },
   // ---- mobile details (references/mobile-details.md) ----
   { id: "small-input-text", sev: "medium", cat: "mobile", in: STYLE,
     test: (l) => /(^|[\s,])(input|select|textarea|\.input|\.form-control|\.field\s+input)\b[^{]*\{[^}]*font-size:\s*(1[0-5](\.\d+)?px|0?\.[0-9]+rem|0?\.[0-9]+em)/i.test(l) && !/pointer:\s*fine/i.test(l),

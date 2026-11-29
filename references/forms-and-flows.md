@@ -50,6 +50,32 @@ The default AI chat (purple header, robot avatar, "Hi there! How can I help you 
 5. **Make the plan a thing, not a paragraph.** When the answer is a plan, schedule, comparison or trend, render it as a card, list or small chart with its own actions (add to calendar, schedule it), and keep the prose to a sentence or two.
 6. **Optimistic and pre-emptive.** The person's message appears instantly; edits to a plan show at once and roll back if they fail; the assistant offers the obvious next step as a button.
 
+## Choosing the control: does it act now, or on Save?
+
+Ask that one question first, then pick:
+
+- **Switch:** acts the moment it flips. Never put a Save button behind a switch. Give it `role="switch"`.
+- **Checkbox:** means nothing until the person presses Save. Settings forms are checkboxes.
+- Never mix the two in one form: nobody can tell which settings are already live.
+- **Radio buttons:** one choice out of up to five, all visible. No click to reveal them.
+- **Select (drop-down):** more than five options, where radios would push the rest of the form off screen.
+- **Segmented control:** two to four exclusive options that change a view (Day, Week, Month). Side by side, one tap each, the choice always in view.
+- **Parent checkbox:** three states. All children on: checked. None: empty. Some: a dash (`indeterminate`). Clicking the dash turns every child on. Most apps skip the dash and show the parent empty, which lies.
+- **The label is part of the control.** Tap the words and the box toggles. The whole row is the target, at least 44px tall. A 16px box on its own gets missed by every thumb.
+- One exception: a to-do or checklist tick may save at once. It marks a task done; it is not a setting.
+
+## Code entry (sign-in codes)
+
+The difference between a code screen that feels AI-made and one that feels finished:
+
+1. **One input, drawn as boxes.** A transparent input over six cells keeps paste, autofill and screen readers working. Show the active cell with an accent ring and a blinking caret.
+2. **Autofill.** `autocomplete="one-time-code"`, `inputmode="numeric"`, and a last line in the text: `@yourdomain #123456` (see `mobile-details.md`).
+3. **Send on the last digit.** No Verify tap after autofill. Keep the button for people who prefer it.
+4. **A visible state for each step.** Checking: the digits fade gently. Wrong: the digits stay for a moment in red, the row shakes once, then clears and refocuses for another try. Right: a tick replaces the boxes before moving on.
+5. **Clean surface.** No gradient card, no extra borders, no decorative background. The code is the only thing on the screen that matters.
+6. Anything asked for besides the code (a name, say) goes on the step before, or it gets skipped when the code fills and sends itself.
+7. Respect `prefers-reduced-motion`: no shake, no pop.
+
 ## Checks
 
 - Every field has a visible label, a 3:1 border, a 2px focus ring and the right type and autocomplete.
@@ -58,7 +84,11 @@ The default AI chat (purple header, robot avatar, "Hi there! How can I help you 
 - Pricing: one highlighted tier, at most one badge, differences only, one filled button, savings in money.
 - Command menu: results on open, progress line, action bar with its key, blurred backdrop.
 - AI chat: task-first welcome, steps folded with time, every claim cited, no layout jumps, plans rendered as cards.
+- Switches act at once and have no Save button; settings that wait for Save are checkboxes; the two never share a form.
+- Up to five options are radios, more are a select, two to four view options are a segmented control; parent checkboxes have the dash state.
+- Every checkbox, radio and switch row is a 44px target and its label toggles it.
+- Code screens: one input, autofill, send on the last digit, checking, wrong and right states.
 
 ## Credit
 
-Prompted by "The perfect text input", "Airbnb-style search, recreated", "Typography is a system" "De-AI your UI: pricing" videos, Charles Liu's "Removing AI slop, day 5" (AI chat), and designmotionhq's Raycast teardown (command menus) by designmotionhq. The guidance here is written for this skill.
+Control choice and code entry: prompted by two short design videos ("five controls, one question" and "Day 2 of removing AI slop: the OTP screen"), creators not named on screen. Prompted by "The perfect text input", "Airbnb-style search, recreated", "Typography is a system" "De-AI your UI: pricing" videos, Charles Liu's "Removing AI slop, day 5" (AI chat), and designmotionhq's Raycast teardown (command menus) by designmotionhq. The guidance here is written for this skill.

@@ -34,8 +34,9 @@ On a touch screen a tap triggers `:hover`, and the style sticks until the next t
 ## 5. One-time codes fill themselves
 
 - Add `autocomplete="one-time-code"` with `inputmode="numeric"` to SMS and email code fields, so iOS and Android offer the code from the message.
-- One field for the whole code, not one box per digit (boxes break paste and autofill). Accept pasted codes with spaces or dashes.
-- On Android Chrome, the WebOTP API can read an SMS ending in `@yourdomain #123456`, as an extra.
+- One field for the whole code, not one input per digit (six inputs break paste, autofill and screen readers). If the design wants boxes, draw them behind one transparent input. Accept pasted codes with spaces or dashes.
+- End the text with a last line `@yourdomain #123456`. Android Chrome then fills the code with no tap (WebOTP), iPhone offers it above the keyboard with one tap, and neither offers it on a look-alike site. Apple gives websites no zero-tap option.
+- Send the form on the last digit. Full pattern, with states, in `forms-and-flows.md`.
 
 ## 6. Contain the scroll
 
