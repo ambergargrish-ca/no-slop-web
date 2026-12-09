@@ -84,6 +84,23 @@ These apply to every build, whatever the direction:
 9. **The page works without JavaScript animations** and with `prefers-reduced-motion: reduce`.
 10. **Existing brand rules beat this skill.** If the user has a palette, fonts or a design system, use them and apply the rest of these rules around them.
 
+## Done means (check every line before step 7, Ship)
+
+- [ ] Brief written and exactly one direction chosen, with the reason
+- [ ] Tokens defined before components
+- [ ] Slop scan score 90 or higher, no high findings, every kept medium finding has a written reason
+- [ ] Polish gate done at 375px, 768px, 1280px and 1920px, with screenshots actually looked at
+- [ ] All ten non-negotiables pass
+- [ ] Ship report covers the direction, the score before and after, and what is left for the user
+
+## First run: learn how this project works
+
+Before the first build in a project, ask the user four short questions, one at a time: who it is for, what they already use (stack, brand, design system), what has gone wrong before, and one past example they consider good. Save the answers, with a link to that example, in `docs/no-slop-web-notes.md` in their project. On every later run, read that file before anything else.
+
+## When the output is wrong: fix the skill, not the chat
+
+When the user corrects a result, do not only patch that one result. Add a dated line to `docs/no-slop-web-notes.md` (`- YYYY-MM-DD: what was wrong -> what to do instead`) and follow it on every future run. For that project, the notes win where they disagree with this file. If the lesson applies to every project, open an issue or pull request on this repo so the skill itself improves.
+
 ## Files
 
 | File | Use it for |
