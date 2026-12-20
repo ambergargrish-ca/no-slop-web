@@ -115,6 +115,7 @@ This skill stands on the work of others. All text is original, but the thinking 
 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (nextlevelbuilder),
 [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (Vercel),
 [Design Motion Principles](https://github.com/kylezantos/design-motion-principles) (Kyle Zantos),
+[Unslop](https://github.com/heydamir/unslop) (Damir Sokolovsky),
 [Laws of UX](https://lawsofux.com) (Jon Yablonski),
 Refactoring UI (Adam Wathan and Steve Schoger),
 Practical Typography (Matthew Butterick),

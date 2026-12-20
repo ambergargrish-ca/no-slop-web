@@ -13,6 +13,8 @@ AI slop is what a page looks like when every decision was left at its default. E
 | Tailwind default palette used raw (`indigo-500`, `violet-600`) (scan) | Instantly recognisable as un-themed | Custom tokens with a named hue |
 | Five accent colors in one view | No hierarchy, the eye has nowhere to land | One accent, plus neutrals |
 | Neon on dark "cyber" theme for a non-tech brand | Genre cosplay | Match the palette to the business, not to AI |
+| The brand colour as a radial glow behind the hero visual or a section (scan) | The colour is spread over the chrome instead of the content | Flat surface; put the colour into one real moment |
+| A coloured glow under the primary button (scan) | Depth faked with the accent | Neutral soft shadow or none; a colour or surface step on hover |
 
 ## 2. Typography
 
@@ -40,6 +42,7 @@ AI slop is what a page looks like when every decision was left at its default. E
 | Logo wall of famous brands the business never worked with | Fake proof | Real clients or nothing |
 | Pricing with three tiers and "Most popular" on the middle by reflex | Pattern, not strategy | Price structure that fits the actual offer |
 | Footer with 6 columns of links for a 4-page site | Imitating big companies | Footer sized to the real site |
+| Sister brands built from one template with only the colour and name swapped | Reads as one generator run, not as products made for each trade | Same system underneath, but each brand gets its own hero visual, signature detail and nouns (swap test, section 8) |
 
 ## 4. Copy
 
@@ -68,6 +71,7 @@ More in `copy.md`.
 | Stock photo of a diverse team high-fiving at a laptop | Cliche | Real team, real place, real product |
 | 3D glossy abstract shapes | Generic "innovation" | Product shots, texture, typography as image |
 | Screenshot in a floating tilted browser mockup with a glow | Template | Real UI at real size, cropped to the important part |
+| The logo or wordmark, alone on a glowing card, as the hero visual | Says nothing the nav does not already say; the first frame a visitor sees is decoration | The product at work, cropped to the moment of value, or a real photo from the business |
 
 ## 6. Motion
 
@@ -79,6 +83,7 @@ More in `copy.md`.
 | Infinite looping background animations | Distracting, fails WCAG 2.2.2 | Run once and stop, or provide pause |
 | No `prefers-reduced-motion` handling (scan) | Inaccessible | Always provide a reduced path |
 | Typewriter headline effect | Dated generator trick | Static headline |
+| Ping or pulse rings on things that are not live | Fake urgency | Only a real live status pulses; everything else is still |
 
 ## 7. Code-level tells
 
@@ -100,5 +105,6 @@ The scanner cannot judge taste. After it passes, take a screenshot, blur it (or 
 2. Can you tell what the business is from the blurred shape alone (a restaurant should not look like a SaaS)?
 3. Does the page have rhythm, tight then open, rather than identical blocks?
 4. Would a designer recognise a specific direction, or just "a website"?
+5. **Swap test:** replace the brand name with a competitor's (or a sister brand's). If the page still fits, the copy, the hero visual and the one signature detail are not specific enough yet.
 
 If any answer is no, go back to `directions.md`.

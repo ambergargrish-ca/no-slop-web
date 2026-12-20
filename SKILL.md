@@ -18,6 +18,16 @@ The core belief: **AI slop is the absence of decisions.** Every generic default 
 
 ## The workflow (do not skip steps)
 
+### 0. Audits and redesigns: triage first
+
+When the page already exists, look at it in a browser before planning anything (or save the live page if there is no code), list every tell with where it lives, then decide honestly how much to change:
+
+- **Heavy slop** (tells across colour, type, icons and copy): run the whole workflow below.
+- **Light slop** (a designed page with a few tells left): polish only. Keep the brand, palette, type and layout, fix what the audit found, and put bigger ideas in the report as suggestions.
+- **No slop:** say so and suggest two or three small refinements at most. Never change a good page just to make it different.
+
+Show the audit and the plan to the user and wait for a yes before editing, unless they already said to just do it.
+
 ### 1. Brief (2 minutes, before any code)
 
 Write a five-line brief at the top of your plan. If any line is unknown, ask the user once, briefly; if they are not there, pick a sensible answer and state it.
@@ -45,6 +55,8 @@ Read as needed:
 ### 4. Build
 
 - Write the copy before the layout. Read `references/copy.md`. Layout serves the words, not the reverse.
+- When fixing an existing page, go in this order and finish each layer across the whole page before the next: spacing, colour, icons, copy, type, layout, details, visuals, motion. Spacing first because everything reads differently once the rhythm is right; copy before type and layout because the headline's length decides its size; visuals and motion last because they must fit a page that already works without them.
+- Keep the chrome quiet (nav, buttons, borders, backgrounds in neutrals and one accent) and spend the colour and craft on one or two moments of real content: the product at work, a photo from the business, a chart drawn with care.
 - Compose each section with one idea and one focal point. See the section anatomy in `references/layout.md`.
 - Imagery: `references/imagery.md`. Real photos or nothing; no stock-hero cliches; no AI people.
 - Motion: `references/motion.md`. Fewer, better animations. Respect `prefers-reduced-motion`.

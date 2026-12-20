@@ -80,6 +80,19 @@ const BANNED_PHRASES = [
   "rest assured", "not just an? [\\w\\s-]{1,40}[,.;] (it'?s|it is|we'?re)",
 ];
 
+// True when a CSS value holds a real hue (not a grey): a hex or rgb() whose channels differ, or a brand
+// colour pulled in through rgb(var(--x)) or color-mix(... var(--accent ...)).
+function hasHue(v) {
+  if (/rgba?\(\s*var\(|color-mix\([^)]*var\(--(accent|brand|primary)/i.test(v)) return true;
+  const chans = [];
+  for (const m of v.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
+    const h = m[1].length === 3 ? m[1].split("").map((c) => c + c).join("") : m[1];
+    chans.push([0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)));
+  }
+  for (const m of v.matchAll(/rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})/gi)) chans.push([m[1], m[2], m[3]].map(Number));
+  return chans.some((c) => Math.max(...c) - Math.min(...c) > 24);
+}
+
 const RULES = [
   // ---- copy ----
   { id: "em-dash", sev: "high", cat: "copy", in: COPY,
@@ -167,6 +180,26 @@ const RULES = [
     re: /\bblur-(3xl|\[\d{3}px\])|filter:\s*blur\(\s*([5-9]\d|\d{3,})px/i,
     msg: "Heavy blur, usually a glowing blob behind the hero",
     fix: "Real image, texture, or empty space" },
+  { id: "colour-glow", sev: "medium", cat: "color", in: ALL,
+    test: (line) => /radial-gradient\(/i.test(line) && hasHue(line.slice(line.search(/radial-gradient\(/i))),
+    msg: "Coloured radial wash or glow behind content (the brand colour spread over the chrome)",
+    fix: "Flat surface from the neutral ramp; put the colour into one real moment (product view, photo, chart)" },
+  { id: "colour-shadow", sev: "medium", cat: "color", in: new Set([...STYLE, ...MARKUP]),
+    test: (line) => {
+      const m = line.match(/box-shadow\s*:([^;}]*)/i);
+      if (!m) return false;
+      const v = m[1];
+      const layers = v.replace(/\([^()]*\)/g, "()").split(",");
+      if (layers.length === 1 && /^\s*(inset\s+)?0\s+0\s+0\s+\d/.test(v)) return false; // a focus or selection ring
+      const blur = v.match(/(-?\d+(\.\d+)?)px\s+(-?\d+(\.\d+)?)px\s+(\d+(\.\d+)?)px/);
+      return (!blur || Number(blur[5]) >= 8) && hasHue(v);
+    },
+    msg: "Coloured shadow or glow (often under the primary button)",
+    fix: "Neutral, soft shadow only for things that float; buttons get a colour or surface step on hover instead" },
+  { id: "tracked-caps", sev: "low", cat: "type", in: new Set([...STYLE, ...MARKUP]),
+    test: (line) => /text-transform\s*:\s*uppercase/i.test(line) && /letter-spacing\s*:\s*0?\.(0[6-9]|[1-9])\d*em/i.test(line),
+    msg: "Uppercase label with wide letter spacing",
+    fix: "Sentence case at normal spacing; size and colour carry the hierarchy" },
   { id: "pure-black", sev: "low", cat: "color", in: new Set([...STYLE, ...MARKUP]),
     re: /(color|background(-color)?):\s*(#000\b|#000000\b|black\b)|\b(text|bg)-black\b/i,
     msg: "Pure black (harsh, unconsidered)",

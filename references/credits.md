@@ -11,6 +11,7 @@ No Slop Web was written by Amber Gargrish (gargrish.com) after building the Plat
 - **Web Interface Guidelines** by Vercel (MIT), github.com/vercel-labs/web-interface-guidelines: interface and accessibility review rules.
 - **Design Motion Principles** by Kyle Zantos (MIT), github.com/kylezantos/design-motion-principles: motion through the lenses of Emil Kowalski, Jakub Krehel and Jhey Tompkins.
 - **frontend-design** by Anthropic: guidance on intentional aesthetic direction.
+- **Unslop** by Damir Sokolovsky (@heydamir) (CC BY 4.0), github.com/heydamir/unslop: triage before redesigning (heavy, light or no slop), the fixed order of layers, quiet chrome with one bright moment, the swap test, and the logo-as-hero and coloured-glow tells. Ideas only, written in my own words; added 20 Dec 2026 after an Unslop audit of the Platepoint, Mainpoint and Shelfpoint sites.
 
 ## Design references
 

@@ -14,6 +14,8 @@ Go through every line before calling a page done (92 checks). Mark each pass, fa
 8. No three-equal-card feature grid with icons in colored squares (unless the items truly are peers and icons were removed or earned).
 9. The page could not be mistaken for a different industry when blurred.
 10. One direction is recognisable, and it is written in `DESIGN.md`.
+10a. Swap test: with a competitor's or sister brand's name in place of this one, the page would no longer fit.
+10b. The hero visual shows the product at work or the real business, not the logo on a glowing card; the brand colour is not spread as a glow behind it or under the buttons.
 
 ## B. Accessibility (must all pass)
 
